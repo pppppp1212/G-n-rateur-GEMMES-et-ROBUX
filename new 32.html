@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GÉNÉRATEUR GEMMES ET ROBUX GRATUIT</title>
+<style>
+:root{--accent:#2b6ef6;--muted:rgba(255,255,255,0.7);}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif;}
+body{min-height:100vh;background:url('https://cdn.fondecranvip.com/2025/01/8mvptSti-fond-decran-coucher-de-soleil-88.webp') no-repeat center center/cover;display:flex;justify-content:center;align-items:center;color:#fff;overflow:hidden;}
+body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;backdrop-filter:blur(8px);background:rgba(0,0,0,0.35);z-index:0;}
+.container{position:relative; z-index:1; width:90%; max-width:960px; padding:24px;}
+.card{background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border-radius:24px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;}
+.tile{flex:1 1 180px;min-width:150px;background:rgba(255,255,255,0.2);border-radius:20px;padding:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:transform .25s, background .25s;}
+.tile:hover{transform:scale(1.08);background:rgba(255,255,255,0.3);}
+.tile img{width:72px;height:72px;object-fit:contain;border-radius:12px;}
+.tile-title{font-weight:700;font-size:18px;color:#fff;}
+.tile-sub{font-size:14px;color:var(--muted);}
+.controls{display:flex;justify-content:center;margin-top:12px;gap:16px;}
+button.primary,button.ghost{padding:14px 22px;border-radius:16px;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:all .25s;}
+button.primary{background:rgba(43,110,246,0.7);color:#fff;}
+button.primary:hover:not(:disabled){background:rgba(43,110,246,0.9);transform:scale(1.05);}
+button.primary:disabled{background:rgba(255,255,255,0.25);color:rgba(255,255,255,0.5);cursor:not-allowed;}
+button.ghost{background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.3);}
+button.ghost:hover{background:rgba(255,255,255,0.3);transform:scale(1.05);}
+input[type="text"]{width:100%;padding:14px;border-radius:14px;border:none;font-size:16px;margin-top:8px;background:rgba(255,255,255,0.2);color:#fff;}
+input[type="text"]::placeholder{color:rgba(255,255,255,0.6);}
+.progress-shell{width:100%;height:12px;border-radius:8px;background:rgba(255,255,255,0.15);overflow:hidden;margin-top:16px;position:relative;display:none;}
+.progress-bar{height:100%;background:var(--accent);width:0%;}
+.progress-percent{text-align:center;margin-top:4px;font-weight:600;color:#fff;display:none;}
+.status{margin-top:4px;text-align:center;font-size:14px;color:#fff;min-height:18px;}
+.message{margin-top:20px;padding:16px;border-radius:16px;background:rgba(0,128,0,0.2);color:#e6ffed;display:none;text-align:center;font-size:18px;}
+.spinner{border:4px solid rgba(255,255,255,0.2);border-top:4px solid var(--accent);border-radius:50%;width:32px;height:32px;animation:spin 1s linear infinite;margin:0 auto;display:none;}
+.spinner-page{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;}
+.fade{transition:opacity .3s;}
+.hidden{opacity:0;display:none;}
+input.error{color:#ff5c5c;}
+.hint{margin-top:12px;margin-bottom:6px;}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- PAGE ACCUEIL -->
+  <div class="card fade" id="homeView">
+    <div style="margin-bottom:6px;text-align:center;"><strong>Choisissez un générateur</strong></div>
+    <div class="tiles">
+      <div class="tile" data-game="roblox">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Roblox_Corporation_2025_logo.svg/250px-Roblox_Corporation_2025_logo.svg.png" alt="Roblox">
+        <div class="tile-title">Roblox</div>
+        <div class="tile-sub">Générateur de robux</div>
+      </div>
+      <div class="tile" data-game="brawl">
+        <img src="https://crystalpng.com/wp-content/uploads/2025/01/brawl-stars-logo-02.png" alt="Brawl Stars">
+        <div class="tile-title">Brawl Stars</div>
+        <div class="tile-sub">Générateur de gemmes</div>
+      </div>
+      <div class="tile" data-game="clash">
+        <img src="https://www.freeiconspng.com/thumbs/clash-royale-png/high-resolution-clash-royale-png-icon-21.png" alt="Clash Royale">
+        <div class="tile-title">Clash Royale</div>
+        <div class="tile-sub">Générateur de gemmes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE GÉNÉRATEUR -->
+  <div class="card fade hidden" id="genView">
+    <h2 id="genTitle">Générateur</h2>
+    <div class="hint" id="idHint">Entrez votre identifiant pour la génération.</div>
+    <input id="userid" type="text" placeholder="ex : Joueur123" autocomplete="off" />
+    <div class="hint" id="amountHint">Entrez le nombre de gemmes/Robux que vous souhaitez.</div>
+    <input id="amountInput" type="text" placeholder="ex : 500" autocomplete="off" />
+
+    <div id="progressShell" class="progress-shell">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+    <div class="progress-percent" id="progressPercent">0%</div>
+    <div class="status" id="statusText"></div>
+    <div class="controls">
+      <button id="startBtn" class="primary" disabled>Générer</button>
+      <div class="spinner" id="spinnerBtn"></div>
+    </div>
+    <button id="backBtn" class="ghost" style="margin-top:12px;">← Retour</button>
+  </div>
+
+  <!-- PAGE RÉSULTAT -->
+  <div class="card fade hidden" id="resultView">
+    <div id="msgBox" class="message">RÉUSSI ✅</div>
+    <div class="controls">
+      <button id="finishBtn" class="primary">Terminé</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="spinner spinner-page" id="pageSpinner"></div>
+
+<script>
+const homeView=document.getElementById('homeView');
+const genView=document.getElementById('genView');
+const resultView=document.getElementById('resultView');
+const tiles=document.querySelectorAll('.tile');
+const genTitle=document.getElementById('genTitle');
+const userid=document.getElementById('userid');
+const amountInput=document.getElementById('amountInput');
+const amountHint=document.getElementById('amountHint');
+const startBtn=document.getElementById('startBtn');
+const backBtn=document.getElementById('backBtn');
+const finishBtn=document.getElementById('finishBtn');
+const progressShell=document.getElementById('progressShell');
+const progressBar=document.getElementById('progressBar');
+const progressPercent=document.getElementById('progressPercent');
+const statusText=document.getElementById('statusText');
+const spinnerBtn=document.getElementById('spinnerBtn');
+const pageSpinner=document.getElementById('pageSpinner');
+const msgBox=document.getElementById('msgBox');
+
+let currentGame=null;
+let running=false;
+let cancelled=false;
+
+const GAME_NAMES={
+  roblox:{title:'Générateur de robux — Roblox',max:50000},
+  brawl:{title:'Générateur de gemmes — Brawl Stars',max:10000},
+  clash:{title:'Générateur de gemmes — Clash Royale',max:30000}
+};
+
+// Page transition
+function showPage(from,to){
+  from.classList.add('hidden');
+  pageSpinner.style.display='block';
+  setTimeout(()=>{
+    pageSpinner.style.display='none';
+    resetGenerator();
+    to.classList.remove('hidden');
+    if(to===resultView) msgBox.style.display='block';
+  },1200);
+}
+
+// Reset du générateur
+function resetGenerator(){
+  running=false;
+  cancelled=false;
+  userid.disabled=false;
+  userid.value='';
+  amountInput.disabled=false;
+  amountInput.value='';
+  amountInput.classList.remove('error');
+  startBtn.disabled=true;
+  startBtn.style.display='block';
+  spinnerBtn.style.display='none';
+  progressBar.style.width='0%';
+  progressPercent.style.display='none';
+  progressShell.style.display='none';
+  statusText.textContent='';
+  msgBox.style.display='none';
+}
+
+// Choix du jeu
+tiles.forEach(tile=>{
+  tile.addEventListener('click',()=>{
+    currentGame=tile.dataset.game;
+    genTitle.textContent=GAME_NAMES[currentGame].title;
+    amountHint.textContent=currentGame==='roblox'?
+      "Entrez le nombre de robux que vous souhaitez.":"Entrez le nombre de gemmes que vous souhaitez.";
+    showPage(homeView,genView);
+  });
+});
+
+// Vérification inputs
+function updateButtonState(){
+  const val=parseInt(amountInput.value||0);
+  const max=GAME_NAMES[currentGame]?.max||10000;
+  startBtn.disabled=userid.value.trim()===''||amountInput.value.trim()===''||val>max;
+}
+amountInput.addEventListener('input',()=>{
+  amountInput.value=amountInput.value.replace(/\D/g,'');
+  const val=parseInt(amountInput.value||0);
+  const max=GAME_NAMES[currentGame]?.max||10000;
+  if(val>max) amountInput.classList.add('error');
+  else amountInput.classList.remove('error');
+  updateButtonState();
+});
+userid.addEventListener('input',updateButtonState);
+userid.addEventListener('paste',e=>e.preventDefault());
+
+// Simulation
+async function simulateProgress(totalTime){
+  progressShell.style.display='block';
+  progressPercent.style.display='block';
+  statusText.style.display='block';
+  progressBar.style.width='0%';
+  progressPercent.textContent='0%';
+  statusText.textContent='';
+  let pct=0;
+  const steps=[
+    [30,'Vérification des identifiants...'],
+    [60,'Connexion aux serveurs...'],
+    [90,'Génération en cours...'],
+    [100,'Finalisation...']
+  ];
+  while(pct<100 && !cancelled){
+    let step=Math.floor(Math.random()*5+1);
+    if(pct+step>100) step=100-pct;
+    pct+=step;
+    progressBar.style.width=pct+'%';
+    progressPercent.textContent=pct+'%';
+    for(let s of steps){if(pct<=s[0]){statusText.textContent=s[1];break;}}
+    await new Promise(r=>setTimeout(r,totalTime*step/100));
+  }
+  if(cancelled) return;
+  await new Promise(r=>setTimeout(r,2300));
+}
+
+// Lancement génération
+startBtn.addEventListener('click',async()=>{
+  if(running) return;
+  running=true; cancelled=false;
+  startBtn.style.display='none';
+  spinnerBtn.style.display='block';
+  userid.disabled=true; amountInput.disabled=true;
+  await new Promise(r=>setTimeout(r,1200));
+  spinnerBtn.style.display='none';
+  const amount=parseInt(amountInput.value)||1000;
+  const minT=30000,maxT=90000;
+  const totalTime=minT+(amount/50000)*(maxT-minT);
+  await simulateProgress(totalTime);
+  if(!cancelled) showPage(genView,resultView);
+  running=false;
+});
+
+// Boutons navigation
+backBtn.addEventListener('click',()=>{
+  if(running){cancelled=true; running=false;}
+  showPage(genView,homeView);
+});
+finishBtn.addEventListener('click',()=>showPage(resultView,homeView));
+</script>
+</body>
+</html>
